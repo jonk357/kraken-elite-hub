@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hardware Hub
+Comment=Control fans, RGB lighting and the pump display
+Exec=@DIR@/run.sh
+Icon=hardware-hub
+Categories=System;HardwareSettings;
+StartupWMClass=com.hardwarehub.app

@@ -1,0 +1,9 @@
+// Hardware Hub: the release-only helper, for @USER@ in any session, active or not, local or not
+// (F25). It takes no argument and can only give the fans back to their own control, so it
+// stays open where the fixed-speed helpers of 90-hardware-hub.rules are refused (another user in
+// front, a logout). That rule is unchanged: those stay with @USER@'s active local seat.
+polkit.addRule(function(action, subject) {
+    if (action.id == "com.hardwarehub.release-fans" && subject.user == "@USER@") {
+        return polkit.Result.YES;
+    }
+});

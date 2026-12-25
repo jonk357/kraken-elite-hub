@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
+<policyconfig>
+  <!-- All helpers are root-owned; without the active-user rule they fail closed. -->
+  <action id="com.hardwarehub.gpu-fan">
+    <description>Set GPU fan speed</description>
+    <message>Set GPU fan speed</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>no</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/hardware-hub/gpu_fan_set.sh</annotate>
+  </action>
+  <action id="com.hardwarehub.kraken-fan">
+    <description>Set Kraken fan/pump speed</description>
+    <message>Set Kraken fan/pump speed</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>no</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/hardware-hub/kraken_hwmon_set.sh</annotate>
+  </action>
+  <action id="com.hardwarehub.mb-fan">
+    <description>Set motherboard fan speed</description>
+    <message>Set motherboard fan speed</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>no</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/hardware-hub/mb_hwmon_set.sh</annotate>
+  </action>
+  <!-- Takes no argument and can only hand the fans back; granted by 91-hardware-hub-release.rules. -->
+  <action id="com.hardwarehub.release-fans">
+    <description>Hand the fans back to their own control</description>
+    <message>Hand the fans back to their own control</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>no</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/hardware-hub/release_fans.sh</annotate>
+  </action>
+</policyconfig>

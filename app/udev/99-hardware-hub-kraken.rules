@@ -1,0 +1,7 @@
+# Hardware Hub: the pump (1e71:300c), for the members of the group kraken only. setup_permissions.sh
+# installs this file as /etc/udev/rules.d/99-hardware-hub-kraken.rules.
+# Its HID node: the lights, its readings, and the display's commands.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1e71", ATTRS{idProduct}=="300c", MODE="0660", GROUP="kraken"
+# Its USB device node, which the display's picture stream opens to send to the pump's bulk interface.
+# The device node alone: an interface has no node of its own, so nothing narrower would work.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1e71", ATTR{idProduct}=="300c", MODE="0660", GROUP="kraken"

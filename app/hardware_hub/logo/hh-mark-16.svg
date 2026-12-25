@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Hardware Hub">
+  <title>Hardware Hub mark, 16 px</title>
+  <!-- Redrawn on the pixel grid for 16 px (and exact multiples: 32, 48). Same three ids as hh-mark.svg. -->
+  <rect id="tile" width="16" height="16" rx="3" fill="#1C1C1E"/>
+  <path id="glyph" fill="#F5F5FA" shape-rendering="crispEdges" d="M1 4h2v3h2V4h2v8H5V9H3v3H1z M9 4h2v3h2V4h2v8h-2V9h-2v3H9z"/>
+  <rect id="dot" x="7" y="7" width="2" height="2" fill="#C391FF" shape-rendering="crispEdges"/>
+</svg>

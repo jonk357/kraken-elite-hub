@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+evidence/
+research/
+*.pcap
+*.pcapng
+*.pcap.zst
+*.log

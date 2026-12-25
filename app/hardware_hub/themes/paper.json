@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "id": "paper",
+  "name": "Paper",
+  "mode": "light",
+  "summary": "Light: warm paper, black ink, typewriter letters, ruled rows, hairline boxes, no shadows, colour only for status.",
+  "color": {
+    "bg": "#FAF5EB",
+    "chrome": "#F0EBDC",
+    "surface": "#FFFFFA",
+    "surfaceRaised": "#F5F0E6",
+    "control": "#FFFFFA",
+    "controlHover": "#F5F0E6",
+    "controlPressed": "#EBE6D7",
+    "border": "#D7D2C3",
+    "borderStrong": "#6E695F",
+    "borderHover": "#231E19",
+    "text": "#231E19",
+    "textMuted": "#5F5A50",
+    "textDisabled": "#878278",
+    "accent": "#231E19",
+    "accentHover": "#3C372D",
+    "accentPressed": "#0F0A05",
+    "onAccent": "#FFFFFA",
+    "accentText": "#231E19",
+    "accentGraphic": "#231E19",
+    "accentTint": "#EBE6D7",
+    "focus": "#231E19",
+    "success": "#146E3C",
+    "successBg": "#E1F0E1",
+    "warning": "#8C5500",
+    "warningBg": "#FAEBC8",
+    "danger": "#AF1E1E",
+    "dangerBg": "#FAE1DC",
+    "dangerFill": "#AF1E1E",
+    "onDanger": "#FFFFFA",
+    "neutralBg": "#EBE6D7",
+    "previewDisc": "#000000",
+    "previewBezel": "#231E19",
+    "previewRim": "#6E695F",
+    "shadow": "rgba(0, 0, 0, 0)"
+  },
+  "font": {
+    "family": ["iA Writer Duo S", "iA Writer Mono S", "Noto Sans Mono", "monospace"],
+    "size": { "caption": 11, "label": 12, "body": 13, "title": 15, "page": 22, "value": 18, "display": 24, "section": 13 },
+    "weight": { "regular": 400, "medium": 700, "bold": 700 },
+    "sectionCase": "none",
+    "sectionTracking": 0
+  },
+  "radius": { "card": 4, "row": 0, "control": 3, "primary": 3, "chip": 3, "badge": 4, "popup": 4, "handle": 999 },
+  "space": { "unit": 4, "page": 32, "card": 20, "cardGap": 20, "rowGap": 0, "sectionGap": 24, "controlGap": 8, "controlPadX": 12, "tile": 12 },
+  "size": {
+    "topBar": 44, "sidebar": 200, "navItem": 40,
+    "control": 34, "row": 56, "badge": 36, "icon": 18, "chip": 24,
+    "sliderTrack": 4, "sliderHandleW": 16, "sliderHandleH": 16, "sliderHandleBorder": 2,
+    "switchW": 38, "switchH": 20, "sensorBar": 3,
+    "border": 1, "focusRing": 2, "focusOffset": 2
+  },
+  "shadow": { "x": 0, "y": 0, "blur": 0, "color": "shadow" },
+  "widgets": {
+    "topBar": { "bg": "chrome", "border": "border", "text": "text", "label": "textMuted" },
+    "sidebar": { "bg": "chrome", "border": "border" },
+    "windowButton": {
+      "default": { "bg": "transparent", "icon": "textMuted" },
+      "hover": { "bg": "accentTint", "icon": "text" },
+      "pressed": { "bg": "border", "icon": "text" },
+      "closeHover": { "bg": "dangerFill", "icon": "onDanger" },
+      "closePressed": { "bg": "dangerBg", "icon": "danger" }
+    },
+    "nav": {
+      "default": { "bg": "transparent", "border": "transparent", "text": "textMuted", "icon": "textMuted", "weight": "regular" },
+      "hover": { "bg": "accentTint", "border": "transparent", "text": "text", "icon": "text", "weight": "regular" },
+      "selected": { "bg": "accent", "border": "transparent", "text": "onAccent", "icon": "onAccent", "weight": "bold" },
+      "focus": { "ring": "focus" }
+    },
+    "card": {
+      "default": { "bg": "surface", "border": "border", "borderStyle": "solid", "title": "text", "subtitle": "textMuted", "shadow": false },
+      "notDetected": { "bg": "transparent", "border": "borderStrong", "borderStyle": "dashed", "title": "textMuted", "subtitle": "textMuted", "shadow": false },
+      "error": { "bg": "surface", "border": "danger", "borderStyle": "solid", "title": "text", "subtitle": "textMuted", "shadow": false }
+    },
+    "row": { "bg": "transparent", "border": "transparent", "rule": "border", "label": "text", "caption": "textMuted" },
+    "badge": {
+      "default": { "bg": "surfaceRaised", "border": "border", "icon": "text" },
+      "inactive": { "bg": "transparent", "border": "border", "icon": "textDisabled" }
+    },
+    "section": { "text": "text", "rule": "border", "rulePlace": "below" },
+    "titleRow": { "rule": "border" },
+    "button": {
+      "default": { "bg": "control", "border": "borderStrong", "text": "text" },
+      "hover": { "bg": "controlHover", "border": "borderHover", "text": "text" },
+      "pressed": { "bg": "controlPressed", "border": "borderHover", "text": "text" },
+      "focus": { "ring": "focus" },
+      "disabled": { "bg": "control", "border": "border", "text": "textDisabled" },
+      "busy": { "bg": "control", "border": "border", "text": "textMuted", "spinner": "accentText" }
+    },
+    "buttonPrimary": {
+      "default": { "bg": "accent", "border": "accent", "text": "onAccent" },
+      "hover": { "bg": "accentHover", "border": "accentHover", "text": "onAccent" },
+      "pressed": { "bg": "accentPressed", "border": "accentPressed", "text": "onAccent" },
+      "focus": { "ring": "focus" },
+      "disabled": { "bg": "control", "border": "border", "text": "textDisabled" },
+      "busy": { "bg": "accentTint", "border": "borderStrong", "text": "text", "spinner": "accentText" }
+    },
+    "buttonText": {
+      "default": { "text": "accentText", "underline": true },
+      "hover": { "text": "accentHover", "underline": true },
+      "pressed": { "text": "textMuted", "underline": true },
+      "focus": { "ring": "focus" },
+      "disabled": { "text": "textDisabled", "underline": false }
+    },
+    "input": {
+      "default": { "bg": "control", "border": "borderStrong", "text": "text", "icon": "textMuted" },
+      "hover": { "bg": "control", "border": "borderHover", "text": "text", "icon": "text" },
+      "focus": { "bg": "control", "border": "focus", "text": "text", "icon": "text", "ring": "focus" },
+      "open": { "bg": "controlHover", "border": "focus", "text": "text", "icon": "text" },
+      "disabled": { "bg": "control", "border": "border", "text": "textDisabled", "icon": "textDisabled" },
+      "error": { "bg": "control", "border": "danger", "text": "text", "icon": "textMuted" }
+    },
+    "popup": { "bg": "surface", "border": "borderHover", "shadow": false },
+    "popupRow": {
+      "default": { "bg": "transparent", "text": "text", "check": "transparent" },
+      "hover": { "bg": "controlHover", "text": "text", "check": "transparent" },
+      "selected": { "bg": "accentTint", "text": "text", "check": "accentText" },
+      "disabled": { "bg": "transparent", "text": "textDisabled", "check": "transparent" }
+    },
+    "slider": {
+      "default": { "track": "borderStrong", "fill": "accentGraphic", "handle": "accent", "handleBorder": "surface" },
+      "hover": { "track": "borderStrong", "fill": "accentGraphic", "handle": "accentHover", "handleBorder": "surface" },
+      "pressed": { "track": "borderStrong", "fill": "accentGraphic", "handle": "accentPressed", "handleBorder": "surface" },
+      "focus": { "ring": "focus" },
+      "disabled": { "track": "border", "fill": "textDisabled", "handle": "textDisabled", "handleBorder": "surface" }
+    },
+    "switch": {
+      "off": { "track": "surface", "border": "borderStrong", "knob": "borderStrong" },
+      "on": { "track": "accent", "border": "accent", "knob": "onAccent" },
+      "focus": { "ring": "focus" },
+      "disabled": { "track": "surfaceRaised", "border": "border", "knob": "textDisabled" }
+    },
+    "segmented": {
+      "default": { "bg": "control", "border": "borderStrong", "text": "textMuted" },
+      "hover": { "bg": "controlHover", "border": "borderStrong", "text": "text" },
+      "selected": { "bg": "accent", "border": "accent", "text": "onAccent" },
+      "focus": { "ring": "focus" },
+      "disabled": { "bg": "control", "border": "border", "text": "textDisabled" }
+    },
+    "chip": {
+      "success": { "bg": "successBg", "border": "success", "text": "success" },
+      "warning": { "bg": "warningBg", "border": "warning", "text": "warning" },
+      "danger": { "bg": "dangerBg", "border": "danger", "text": "danger" },
+      "neutral": { "bg": "neutralBg", "border": "border", "text": "textMuted" },
+      "busy": { "bg": "accentTint", "border": "borderStrong", "text": "text", "spinner": "accentText" },
+      "info": { "bg": "accentTint", "border": "borderStrong", "text": "accentText" }
+    },
+    "sensor": {
+      "normal": { "bg": "surfaceRaised", "label": "textMuted", "value": "text", "bar": "accentGraphic", "barTrack": "border" },
+      "warm": { "bg": "surfaceRaised", "label": "textMuted", "value": "warning", "bar": "warning", "barTrack": "border" },
+      "hot": { "bg": "dangerBg", "label": "textMuted", "value": "danger", "bar": "danger", "barTrack": "border" },
+      "noReading": { "bg": "surfaceRaised", "label": "textMuted", "value": "textDisabled", "bar": "transparent", "barTrack": "border" }
+    },
+    "tooltip": { "bg": "accent", "border": "accent", "text": "onAccent" },
+    "scrollbar": { "track": "transparent", "thumb": "borderStrong", "thumbHover": "text" },
+    "busyLine": { "track": "border", "fill": "accentGraphic" },
+    "preview": { "disc": "previewDisc", "bezel": "previewBezel", "rim": "previewRim", "placeholder": "#B4B4B4" },
+    "swatch": { "border": "borderStrong" }
+  },
+  "logo": { "tile": "surface", "tileEdge": "border", "glyph": "text", "dot": "accent" }
+}

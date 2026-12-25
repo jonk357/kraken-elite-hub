@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 16 46 32" width="46" height="32" role="img" aria-label="Hardware Hub">
+  <title>Hardware Hub mark, one colour</title>
+  <!-- One colour, no tile. Tint by replacing #000000. The box is the letters exactly: 46 wide, 32 high. -->
+  <g id="mark" fill="#000000">
+    <path d="M9 16h6v13h6V16h6v32h-6V35h-6v13h-6z M37 16h6v13h6V16h6v32h-6V35h-6v13h-6z"/>
+    <circle cx="32" cy="32" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+// Hardware Hub: fixed-purpose, root-owned helpers only for @USER@'s active local seat.
+polkit.addRule(function(action, subject) {
+    if (subject.user == "@USER@" && subject.active && subject.local && [
+        "com.hardwarehub.gpu-fan", "com.hardwarehub.kraken-fan", "com.hardwarehub.mb-fan"
+    ].indexOf(action.id) !== -1) {
+        return polkit.Result.YES;
+    }
+});

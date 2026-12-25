@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Hardware Hub">
+  <title>Hardware Hub mark</title>
+  <!-- Three colours, addressable by id. Defaults are the Graphite theme: tile = color.bg, glyph = color.text, dot = color.accentText. -->
+  <rect id="tile" x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="#1C1C1E" stroke="#3A3B40"/>
+  <path id="glyph" fill="#F5F5FA" d="M9 16h6v13h6V16h6v32h-6V35h-6v13h-6z M37 16h6v13h6V16h6v32h-6V35h-6v13h-6z"/>
+  <circle id="dot" cx="32" cy="32" r="3" fill="#C391FF"/>
+</svg>

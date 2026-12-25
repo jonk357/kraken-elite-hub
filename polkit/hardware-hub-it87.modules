@@ -1,0 +1,2 @@
+# Load the board's it87 DKMS sensor driver on boot.
+it87
