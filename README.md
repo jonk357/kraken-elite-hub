@@ -1,6 +1,6 @@
 ![Hardware Hub, an unofficial Linux app for the NZXT Kraken Elite (2023), with an app-drawn temperature preview.](docs/assets/banner.png)
 
-[**Quickstart**](#quickstart) · [**Supported hardware**](#supported-hardware) · [**Requirements**](#requirements) · [**Warnings**](#hardware-risk-warning) · [**Known limitations**](#known-limitations) · [**Issues**](https://github.com/jonk357/kraken-elite-hub/issues)
+[**Quickstart**](#quickstart) · [**Supported hardware**](#supported-hardware) · [**Requirements**](#requirements) · [**Warnings**](#hardware-risk-warning) · [**Known limitations**](#known-limitations) · [**Issues**](https://github.com/jonk357/kraken-elite-hub/issues) · [**Contributing**](CONTRIBUTING.md)
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-informational.svg)
@@ -308,6 +308,11 @@ Hardware Hub cannot rule out the cases below.
   animation, and a GIF in the carousel), each frame shows for at least 20 ms: a frame stored with a
   shorter delay is shown for 20 ms, so such a GIF runs slower than its file says. The pump's own GIF
   mode is not affected.
+
+## Contributing
+
+Bug reports and focused fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a
+bug or a security issue, run the tests and open a pull request.
 
 ## License
 
