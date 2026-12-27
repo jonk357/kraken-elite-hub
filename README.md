@@ -186,10 +186,12 @@ hardware warranties, or permanently damage your computer hardware.**
    reads the Linux `coretemp` driver (**Intel CPUs only**). Hardware Hub attempts to raise or hand back
    affected fans after five consecutive checks that each detect a fault (about 10 seconds under normal
    conditions, not a deadline); a missing CPU temperature reading counts as a fault only while Hardware
-   Hub holds a fan below full speed or at an unknown speed. The fail-safe puts every fan Hardware Hub
-   holds below full speed to full speed, or back to its own control, when the processor reaches 90 °C,
-   the coolant 50 °C or the graphics card 85 °C for 10 seconds, or a reading is missing that long. The
-   minimum speeds and the fail-safe are **best-effort aids only**; they can be delayed, blocked by
+   Hub holds a fan below full speed or at an unknown speed. The fail-safe watches only temperatures
+   relevant to cooling channels Hardware Hub holds below full speed or at an unknown speed: CPU
+   temperature (90 °C limit) for any such channel, coolant temperature (50 °C limit) for the pump or
+   radiator fan, and GPU temperature (85 °C limit) for the GPU fan. A watched temperature counts as a
+   fault if the reading is missing or at or above its limit; an unknown held fan speed is also a fault.
+   The minimum speeds and the fail-safe are **best-effort aids only**; they can be delayed, blocked by
    session/polkit policy, or defeated by kernel/driver hangs, and **do not replace BIOS/firmware
    thermal protection**. Fixed fan speeds are granted only to your active local desktop session.
 8. **USB Power-Saving Disabled Globally for Matching Hubs:** `install_udev.sh` installs
