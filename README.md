@@ -34,7 +34,7 @@ Hardware Hub displays gauges, big numbers, clocks, or your own picture or GIF on
 | | | |
 | --- | --- | --- |
 | **🌀 Fans and pump**<br>Use fixed speeds or device control for the pump and radiator fan (`nzxt-kraken3`), the first board chip's five headers (`it87`), and optionally fan index 0 on NVIDIA GPU index 0. | **🖥️ Pump LCD**<br>Show gauges, big numbers, clocks, or your own picture or GIF on the round 640 × 640 screen (requires firmware `2.01`). | **💡 RGB lighting**<br>Manage lighting on detected, compatible devices: liquidctl for the NZXT RGB controller and OpenRGB for other supported devices. |
-| **↩️ Exit hand-back**<br>On exit, attempts to return held board headers to the BIOS curve, held cooler channels to the driver's full speed, and the held GPU fan to automatic mode (see [Known limitations](#known-limitations)). | **🛡️ Limits and fail-safe**<br>Best-effort minimum speeds for Hardware Hub's fixed-speed requests (no minimum for the radiator fan). After five consecutive checks with a reading at or above its limit, a missing reading, or an unknown held fan speed, the app attempts to raise or hand back affected fans. The checks take about 10 seconds under normal conditions; restoration is not guaranteed ([warnings 5 & 7](#hardware-risk-warning)). | **⚙️ Service and uninstall**<br>Run via `systemd --user` so `ExecStopPost` attempts hand-back after a crash or `SIGKILL`. `./uninstall.sh` removes system and launcher files only if its fan hand-back checks permit it; it leaves the checkout, `.venv`, and user settings. |
+| **↩️ Exit hand-back**<br>On exit, attempts to return held board headers to the BIOS curve, held cooler channels to the driver's full speed, and the held GPU fan to automatic mode (see [Known limitations](#known-limitations)). | **🛡️ Limits and fail-safe**<br>Best-effort minimum speeds for Hardware Hub's fixed-speed requests (no minimum for the radiator fan). After five consecutive checks that each detect a fault, the app attempts to raise or hand back affected fans. Faults include a temperature at or above its limit or an unknown held fan speed; a missing CPU temperature reading counts only while Hardware Hub holds a fan below full speed or at an unknown speed. The checks take about 10 seconds under normal conditions; restoration is not guaranteed ([warnings 5 & 7](#hardware-risk-warning)). | **⚙️ Service and uninstall**<br>Run via `systemd --user` so `ExecStopPost` attempts hand-back after a crash or `SIGKILL`. `./uninstall.sh` removes system and launcher files only if its fan hand-back checks permit it; it leaves the checkout, `.venv`, and user settings. |
 
 ## Screenshots
 
@@ -183,11 +183,13 @@ hardware warranties, or permanently damage your computer hardware.**
    service and the process crashes or is killed, fans may stay at their last manual speed until
    Hardware Hub starts again, a reboot, or a manual reset.
 7. **Intel-Only CPU Temperature Reading & Best-Effort Fail-Safe:** Processor temperature monitoring
-   reads the Linux `coretemp` driver (**Intel CPUs only**; on other systems the missing reading makes
-   the fail-safe act after 10 seconds). The fail-safe puts every fan Hardware Hub holds below full
-   speed to full speed, or back to its own control, when the processor reaches 90 °C, the coolant
-   50 °C or the graphics card 85 °C for 10 seconds, or a reading is missing that long. The minimum
-   speeds and the fail-safe are **best-effort aids only**; they can be delayed, blocked by
+   reads the Linux `coretemp` driver (**Intel CPUs only**). Hardware Hub attempts to raise or hand back
+   affected fans after five consecutive checks that each detect a fault (about 10 seconds under normal
+   conditions, not a deadline); a missing CPU temperature reading counts as a fault only while Hardware
+   Hub holds a fan below full speed or at an unknown speed. The fail-safe puts every fan Hardware Hub
+   holds below full speed to full speed, or back to its own control, when the processor reaches 90 °C,
+   the coolant 50 °C or the graphics card 85 °C for 10 seconds, or a reading is missing that long. The
+   minimum speeds and the fail-safe are **best-effort aids only**; they can be delayed, blocked by
    session/polkit policy, or defeated by kernel/driver hangs, and **do not replace BIOS/firmware
    thermal protection**. Fixed fan speeds are granted only to your active local desktop session.
 8. **USB Power-Saving Disabled Globally for Matching Hubs:** `install_udev.sh` installs
