@@ -814,7 +814,7 @@ def test_the_notices_and_the_readme_say_what_they_must():
     for name in ("liquidctl", "PySide6", "OpenRGB", "pillow", "pyusb", "nvidia-ml-py"):
         assert name in notices, name
     readme = (ROOT / "README.md").read_text()
-    top = readme[:readme.index("## What it does")]
+    top = readme[:readme.index("## Known limitations")]
     assert "not** affiliated with" in top and "DISCLAIMER OF WARRANTY" in top and '"AS IS"' in top
     for point in ("16 stored images", "firmware 2.01", "Intel CPUs only", "ExecStopPost", "05e3:0608",
                   "not bound by these limits", "release-only helper",

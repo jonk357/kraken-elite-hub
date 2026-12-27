@@ -1,7 +1,133 @@
-# Hardware Hub
+![Hardware Hub, an unofficial Linux app for the NZXT Kraken Elite (2023), with an app-drawn temperature preview.](docs/assets/banner.png)
 
-Independent Linux fan, lighting and pump-display utility, tested with the NZXT Kraken Elite (2023)
-liquid cooler (USB ID `1e71:300c`) on a Gigabyte Z790 AORUS MASTER X.
+[**Quickstart**](#quickstart) · [**Supported hardware**](#supported-hardware) · [**Requirements**](#requirements) · [**Warnings**](#hardware-risk-warning) · [**Known limitations**](#known-limitations) · [**Issues**](https://github.com/jonk357/kraken-elite-hub/issues)
+
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-informational.svg)
+![Python: 3.11+](https://img.shields.io/badge/python-3.11%2B-informational.svg)
+
+# Hardware Hub — for the NZXT Kraken Elite (2023) on Linux: LCD, fan, pump and RGB control
+
+**A Linux desktop utility for pump LCD screens, fan and pump speeds, RGB lighting, and motherboard fan headers on the tested setup.**
+
+Hardware Hub displays gauges, big numbers, clocks, or your own picture or GIF on the round 640 × 640 pump screen of the NZXT Kraken Elite (2023), sets fixed speeds or leaves each fan to its own control, and controls fan and pump lighting through OpenRGB and liquidctl. It was built and tested on a single machine: Arch Linux with the NZXT Kraken Elite (2023) (USB `1e71:300c`, firmware `2.01`), a Gigabyte Z790 AORUS MASTER X, and an NVIDIA GeForce RTX 3090. On exit, held fans return to their own control (for the exceptions, see [Known limitations](#known-limitations)).
+
+**Unofficial project: Hardware Hub writes directly to cooling hardware and can damage it — read the [hardware risk warning](#hardware-risk-warning) and [known limitations](#known-limitations) before installing.**
+
+![Hardware Hub's Fans page beside its round LCD preview, showing CPU and GPU temperatures.](docs/assets/01-hero.png)
+*The Fans page beside an enlarged preview of the round pump screen.*
+
+![Demonstration: switch pages, stage and undo a fan edit, preview LCD faces and an original GIF, then view RGB controls.](docs/assets/demo.gif)
+*A 15.8-second walkthrough: the Fans page, a fan edit staged and undone, temperature and clock faces, a GIF preview, and RGB lighting.*
+
+## Right for you if
+
+- You run **Linux** with Python 3.11+, `polkit` (`pkexec`), a C compiler, and `make`, and run the app as a `systemd` user service.
+- You own an **NZXT Kraken Elite (2023)** (USB `1e71:300c`, firmware `2.01`) and want to control its pump, radiator fan, lighting, and round 640 × 640 display on Linux.
+- You have a **Gigabyte Z790 AORUS MASTER X** (first fan chip via `it87`), an **Intel CPU** (`coretemp`), and optionally an **NVIDIA GPU** for fan control.
+- You are willing to **read the operational warnings first** — starting the pump display wipes all 16 images/GIFs stored in the pump's onboard memory, and Hardware Hub must not run alongside other hardware-control tools.
+
+*Other cooler models, firmware revisions, motherboards, GPUs, and Linux distributions are untested. Non-Intel CPUs lack `coretemp`, so the missing temperature reading triggers the 10-second fail-safe.*
+
+## Features
+
+| | | |
+| --- | --- | --- |
+| **🌀 Fans and pump**<br>Control the pump and radiator fan (`nzxt-kraken3`), the first board chip's five headers (`it87`), and optional NVIDIA GPU fans at fixed speeds or on their own control. | **🖥️ Pump LCD**<br>Show gauges, big numbers, clocks, or your own picture or GIF on the round 640 × 640 screen (requires firmware `2.01`). | **💡 RGB lighting**<br>Manage the fans' and the pump's lighting through OpenRGB and liquidctl. |
+| **↩️ Exit hand-back**<br>Returns board headers to the BIOS curve, the cooler to its driver's full speed, and the GPU to automatic mode on exit (see [Known limitations](#known-limitations) for exceptions). | **🛡️ Limits and fail-safe**<br>Best-effort minimum speeds (radiator fan excepted) and a 10-second thermal or missing-sensor fail-safe, binding on Hardware Hub only ([warnings 5 & 7](#hardware-risk-warning)). | **⚙️ Service and uninstall**<br>Runs via `systemd --user` for `ExecStopPost` hand-back after a crash or `SIGKILL`, and includes `./uninstall.sh` to remove installed files. |
+
+## Screenshots
+
+All screenshots on this page are offscreen images of the app window using simulated readings, device states, and lighting-service states. Nothing is sent to physical hardware.
+
+| Fans | Pump display |
+| --- | --- |
+| ![Hardware Hub's Fans page with pump, radiator, NVIDIA GPU and Gigabyte motherboard-header readings and Auto (BIOS) states.](docs/assets/02-fans.png) | ![Pump-display setup with a dual-temperature face, metric and gradient selectors, screen controls and sensor readings.](docs/assets/03-pump-display.png) |
+| **RGB lighting** | **Custom GIF preview** |
+| ![RGB lighting controls for all devices and individual GPU, cooler, motherboard and RAM cards, with a static violet selection.](docs/assets/04-rgb-lighting.png) | ![An original orbit animation previewed in the app's round LCD area, with pending edits shown.](docs/assets/05-custom-gif.png) |
+
+## Quickstart
+
+Check [Requirements](#requirements) and read the [hardware risk warning](#hardware-risk-warning) before installing.
+
+**1. Clone and run the setup scripts.** Run these as yourself, not with `sudo`; the last two ask for your password where they need root.
+
+```bash
+git clone https://github.com/jonk357/kraken-elite-hub hardware-hub && cd hardware-hub
+./install_local.sh        # a .venv with the exact, hash-checked packages of requirements.txt
+./install_udev.sh         # the pump's USB power settings (see warning 8)
+./setup_permissions.sh    # group, udev access rules, polkit rules, root helpers, launcher, service
+```
+
+**2. Log out and back in** so the `kraken` group membership added by `setup_permissions.sh` takes effect.
+
+**3. Start Hardware Hub as a `systemd` user service** (see [warning 6](#hardware-risk-warning)):
+
+```bash
+systemctl --user enable --now hardware-hub
+```
+
+The folder may be anywhere, but its path may hold only letters, digits and `. _ / + -`.
+
+## Supported hardware
+
+Tested on a single configuration only (Super-I/O chips on the tested board: `it8689` / `it87952`). See [Requirements](#requirements) for full setup dependencies.
+
+| Component | Tested / target hardware | Interface / driver | Status and notes |
+| --- | --- | --- | --- |
+| Cooler (pump, radiator fan, 640 × 640 LCD) | NZXT Kraken Elite (2023), USB `1e71:300c`, firmware `2.01` | Kernel `nzxt-kraken3` hwmon driver; USB display via liquidctl | Tested (one machine). Display stays off if firmware is unreadable or not `2.01`. Other models and firmware revisions are untested. |
+| Board fan chip 1 (five headers) | Gigabyte Z790 AORUS MASTER X (first fan chip) | Out-of-tree `it87` driver (`mmio=off ignore_resource_conflict=1`) | Tested (one machine). Other motherboards are untested. |
+| Board fan chip 2 (`SYS_FAN4`, `SYS_FAN5_PUMP`, `SYS_FAN6_PUMP`) | Gigabyte Z790 AORUS MASTER X (second fan chip) | `it87` (left on BIOS curve) | Not controlled by design — deliberate safety boundary (see [Known limitations](#known-limitations)). Release-only helper writes only the BIOS curve. |
+| GPU fans | NVIDIA GeForce RTX 3090 | NVIDIA driver (via privileged `polkit` helpers) | Optional; tested on RTX 3090 only. Other GPUs are untested. |
+| RGB lighting | Fan and pump lighting | OpenRGB (`openrgb`) and liquidctl | Requires `openrgb` from your distribution. |
+| CPU temperature | Intel CPUs | Kernel `coretemp` driver | Intel only. On other systems, the missing reading triggers the 10-second fail-safe. |
+| Operating system | Arch Linux | Linux, Python 3.11+, `polkit` (`pkexec`), C compiler & `make`, `systemd` | Tested on Arch Linux (`it87-dkms-git`). Other distributions are untested. |
+
+## Requirements
+
+- Linux with Python 3.11 or newer, `polkit` (`pkexec`), and a C compiler and `make` (three of the
+  Python packages are built from source).
+- OpenRGB (`openrgb`) from your distribution, for the lights.
+- The kernel's `nzxt-kraken3` hwmon driver for the cooler.
+- For the board's fan chips, the out-of-tree `it87` driver (on Arch: `it87-dkms-git`). On the
+  Z790 AORUS MASTER X, `setup_permissions.sh` has it load at boot with
+  `mmio=off ignore_resource_conflict=1`.
+- The NVIDIA driver, for the card's fans (optional).
+
+## Uninstall
+
+```bash
+./uninstall.sh
+```
+
+It stops the service (which hands the fans back), then removes every file the install scripts put
+in place and takes you out of the group `kraken`. It leaves this folder and your settings in
+`~/.config/hardware-hub`. If Hardware Hub still runs, or the hand-back check reports a fan it held as
+not handed back, it removes nothing and says so: the helpers that can still hand the fan back stay.
+Switch the computer off and on, then run it again. These checks have exceptions (see Known
+limitations): a record of held fans whose start mark is damaged, a cooler that drops off USB while
+the release-only helper gives it back, and a Hardware Hub started just as the uninstaller ends.
+
+## Your own typeface and animation on the pump display
+
+No font or animation comes with Hardware Hub. The pump display uses, in this order:
+
+- `~/.config/hardware-hub/fonts/bold.otf` (or `.ttf`) and `regular.otf` (or `.ttf`), if you put them
+  there; else Noto Sans or DejaVu Sans, if installed; else Pillow's own font.
+- For the faces drawn over an animation, `~/.config/hardware-hub/media/background.gif`; else the GIF
+  you pick for the face.
+
+## Tests
+
+```bash
+.venv/bin/python -m pytest tests
+```
+
+The tests use stand-ins for the fans, the chips and the pump, and keep their own list of held fans.
+They are not fully sealed off from your machine, though: run them from a checkout, as yourself, and
+never while Hardware Hub is running.
+
+---
 
 > **Independent Project — Not Affiliated with NZXT:** Hardware Hub is an independent, unofficial
 > open-source project and is **not** affiliated with, endorsed by, sponsored by, or supported by
@@ -9,6 +135,8 @@ liquid cooler (USB ID `1e71:300c`) on a Gigabyte Z790 AORUS MASTER X.
 > "NZXT", "Kraken", and "NZXT CAM" are trademarks or registered trademarks of NZXT, Inc. Other product
 > and company names mentioned herein are trademarks of their respective owners and are used solely
 > for descriptive hardware-compatibility identification.
+
+<a id="hardware-risk-warning"></a>
 
 ## ⚠️ HARDWARE RISK WARNING, OPERATIONAL LIMITS, AND DISCLAIMER OF WARRANTY
 
@@ -84,18 +212,6 @@ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE 
 IN ANY WAY OUT OF THE INSTALLING, RUNNING, OR USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY
 OF SUCH DAMAGE.
 
-## What it does
-
-- **Fans:** the pump and the radiator fan (through the kernel's `nzxt-kraken3` driver), the board's
-  fan headers (through the `it87` driver; on the Z790 AORUS MASTER X the five of its first fan chip)
-  and the graphics card's fans (through the NVIDIA driver), each at a fixed speed you choose or left
-  to its own control. At exit every fan goes back to its own control (for the exceptions, see Known
-  limitations): the board headers to the BIOS curve, the cooler to its driver's full speed, the card
-  to its automatic mode.
-- **Lights:** the fans' and the pump's lighting, through OpenRGB and liquidctl.
-- **Pump display:** gauges, big numbers, clocks, or your own picture or GIF on the pump's round
-  640 x 640 screen.
-
 ## Known limitations
 
 Hardware Hub cannot rule out the cases below.
@@ -133,17 +249,18 @@ Hardware Hub cannot rule out the cases below.
   may drive the pump display and the lights at once (warning 4). The root helpers are gone by then,
   so on a machine set up by these install scripts neither can set a fan. You see two Hardware Hubs
   (two tray icons, say). Do not start Hardware Hub while the uninstaller runs; if two run, quit both.
-- **The board's second fan chip.** Hardware Hub neither shows SYS_FAN4, SYS_FAN5_PUMP and
-  SYS_FAN6_PUMP nor sets a speed on them. That chip starts a fixed speed from whatever speed it last
-  held, which can be below the limits, before Hardware Hub can set it, and it changes a fixed speed
-  by itself. Normally those headers stay on the BIOS curve. Hardware Hub does write to them, though,
-  and only ever the BIOS curve: the release-only helper puts every board header on the BIOS curve,
-  these three included, whether Hardware Hub holds it or not (as it puts the cooler on its driver's
-  full speed and the card's fan on the card's own control), and a hold that an earlier version of
-  Hardware Hub left on one of them is handed back to that curve. Hardware Hub calls that helper when
-  giving a fan back, or the fail-safe, is refused or fails; any program you run may call it too
-  (warning 5). Nothing on the screen says so. If the BIOS has one of those headers on anything but
-  its curve (full speed for a pump, say), that helper puts it on the curve.
+- **The board's second fan chip (left on the BIOS curve by design).** By design, Hardware Hub
+  keeps `SYS_FAN4`, `SYS_FAN5_PUMP`, and `SYS_FAN6_PUMP` out of the app — it neither displays them
+  nor sets a speed on them. That chip starts a fixed speed from whatever speed it last held (which
+  can be below the limits) before Hardware Hub can set it, and it changes a fixed speed on its own,
+  so leaving those headers on the BIOS curve is a deliberate safety boundary. The only thing Hardware
+  Hub ever writes to them is the BIOS curve: the release-only helper puts every board header on the
+  BIOS curve, these three included, whether Hardware Hub holds it or not (just as it puts the cooler
+  on its driver's full speed and the card's fan on the card's own control), and any hold left on one
+  of them by an earlier version of Hardware Hub is handed back to that curve. Hardware Hub calls that
+  helper when handing a fan back, or the fail-safe, is refused or fails; any program you run may call
+  it too (warning 5). Nothing on the screen says so. If the BIOS has one of those headers set to
+  anything other than its curve (full speed for a pump, say), that helper puts it on the curve.
 - **A permission refusal while taking a header.** To take one of the first fan chip's
   headers, Hardware Hub first puts it at full speed and only then gives it a fixed speed, because
   that chip starts a fixed speed from an old speed it keeps, which can be below the limits. When the
@@ -187,69 +304,6 @@ Hardware Hub cannot rule out the cases below.
   animation, and a GIF in the carousel), each frame shows for at least 20 ms: a frame stored with a
   shorter delay is shown for 20 ms, so such a GIF runs slower than its file says. The pump's own GIF
   mode is not affected.
-
-## Requirements
-
-- Linux with Python 3.11 or newer, `polkit` (`pkexec`), and a C compiler and `make` (three of the
-  Python packages are built from source).
-- OpenRGB (`openrgb`) from your distribution, for the lights.
-- The kernel's `nzxt-kraken3` hwmon driver for the cooler.
-- For the board's fan chips, the out-of-tree `it87` driver (on Arch: `it87-dkms-git`). On the
-  Z790 AORUS MASTER X, `setup_permissions.sh` has it load at boot with
-  `mmio=off ignore_resource_conflict=1`.
-- The NVIDIA driver, for the card's fans (optional).
-
-## Install
-
-Run these as yourself, not with `sudo`; the last two ask for your password where they need root.
-
-```bash
-git clone <this repository> hardware-hub && cd hardware-hub
-./install_local.sh        # a .venv with the exact, hash-checked packages of requirements.txt
-./install_udev.sh         # the pump's USB power settings (see warning 8)
-./setup_permissions.sh    # group, udev access rules, polkit rules, root helpers, launcher, service
-```
-
-Then log out and back in, and start it as a service (see warning 6):
-
-```bash
-systemctl --user enable --now hardware-hub
-```
-
-The folder may be anywhere, but its path may hold only letters, digits and `. _ / + -`.
-
-## Uninstall
-
-```bash
-./uninstall.sh
-```
-
-It stops the service (which hands the fans back), then removes every file the install scripts put
-in place and takes you out of the group `kraken`. It leaves this folder and your settings in
-`~/.config/hardware-hub`. If Hardware Hub still runs, or the hand-back check reports a fan it held as
-not handed back, it removes nothing and says so: the helpers that can still hand the fan back stay.
-Switch the computer off and on, then run it again. These checks have exceptions (see Known
-limitations): a record of held fans whose start mark is damaged, a cooler that drops off USB while
-the release-only helper gives it back, and a Hardware Hub started just as the uninstaller ends.
-
-## Your own typeface and animation on the pump display
-
-No font or animation comes with Hardware Hub. The pump display uses, in this order:
-
-- `~/.config/hardware-hub/fonts/bold.otf` (or `.ttf`) and `regular.otf` (or `.ttf`), if you put them
-  there; else Noto Sans or DejaVu Sans, if installed; else Pillow's own font.
-- For the faces drawn over an animation, `~/.config/hardware-hub/media/background.gif`; else the GIF
-  you pick for the face.
-
-## Tests
-
-```bash
-.venv/bin/python -m pytest tests
-```
-
-The tests use stand-ins for the fans, the chips and the pump, and keep their own list of held fans.
-They are not fully sealed off from your machine, though: run them from a checkout, as yourself, and
-never while Hardware Hub is running.
 
 ## License
 
