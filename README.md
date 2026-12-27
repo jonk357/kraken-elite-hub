@@ -4,13 +4,13 @@
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-informational.svg)
-![Python: 3.11+](https://img.shields.io/badge/python-3.11%2B-informational.svg)
+![Python: 3.11–3.14](https://img.shields.io/badge/python-3.11%E2%80%933.14-informational.svg)
 
 # Hardware Hub — for the NZXT Kraken Elite (2023) on Linux: LCD, fan, pump and RGB control
 
 **A Linux desktop utility for pump LCD screens, fan and pump speeds, RGB lighting, and motherboard fan headers on the tested setup.**
 
-Hardware Hub displays gauges, big numbers, clocks, or your own picture or GIF on the round 640 × 640 pump screen of the NZXT Kraken Elite (2023), sets fixed speeds or leaves each fan to its own control, and controls fan and pump lighting through OpenRGB and liquidctl. It was built and tested on a single machine: Arch Linux with the NZXT Kraken Elite (2023) (USB `1e71:300c`, firmware `2.01`), a Gigabyte Z790 AORUS MASTER X, and an NVIDIA GeForce RTX 3090. On exit, held fans return to their own control (for the exceptions, see [Known limitations](#known-limitations)).
+Hardware Hub displays gauges, big numbers, clocks, or your own picture or GIF on the round 640 × 640 pump screen of the NZXT Kraken Elite (2023). It can set fixed speeds on supported cooling channels or leave them to their own control, and manages lighting on compatible devices through OpenRGB or, for the cooler's RGB controller, liquidctl. It was built and tested on a single machine: Arch Linux with the NZXT Kraken Elite (2023) (USB `1e71:300c`, firmware `2.01`), a Gigabyte Z790 AORUS MASTER X, and an NVIDIA GeForce RTX 3090. On exit, Hardware Hub attempts to hand back the fans it still holds (see [Known limitations](#known-limitations)).
 
 **Unofficial project: Hardware Hub writes directly to cooling hardware and can damage it — read the [hardware risk warning](#hardware-risk-warning) and [known limitations](#known-limitations) before installing.**
 
@@ -22,23 +22,23 @@ Hardware Hub displays gauges, big numbers, clocks, or your own picture or GIF on
 
 ## Right for you if
 
-- You run **Linux** with Python 3.11+, `polkit` (`pkexec`), a C compiler, and `make`, and run the app as a `systemd` user service.
-- You own an **NZXT Kraken Elite (2023)** (USB `1e71:300c`, firmware `2.01`) and want to control its pump, radiator fan, lighting, and round 640 × 640 display on Linux.
+- You run **Linux** with Python 3.11–3.14 with the current pins, `polkit` (`pkexec`), a C compiler, and `make`, and run the app as a `systemd` user service.
+- You own an **NZXT Kraken Elite (2023)** (USB `1e71:300c`, firmware `2.01`) and want to control its pump, radiator fan and round 640 × 640 display on Linux, plus cooler lighting if you have a compatible NZXT RGB controller.
 - You have a **Gigabyte Z790 AORUS MASTER X** (first fan chip via `it87`), an **Intel CPU** (`coretemp`), and optionally an **NVIDIA GPU** for fan control.
-- You are willing to **read the operational warnings first** — starting the pump display wipes all 16 images/GIFs stored in the pump's onboard memory, and Hardware Hub must not run alongside other hardware-control tools.
+- Read the operational warnings first: initializing the physical pump display sends commands to erase all 16 onboard media slots, deleting any images or GIFs stored there. Do not run Hardware Hub alongside other hardware-control tools.
 
-*Other cooler models, firmware revisions, motherboards, GPUs, and Linux distributions are untested. Non-Intel CPUs lack `coretemp`, so the missing temperature reading triggers the 10-second fail-safe.*
+*Other cooler models, firmware revisions, motherboards, GPUs, and Linux distributions are untested. CPU temperature comes from Intel's `coretemp` driver. A missing reading counts toward the best-effort fail-safe only while Hardware Hub holds a fan below full speed or at an unknown speed.*
 
 ## Features
 
 | | | |
 | --- | --- | --- |
-| **🌀 Fans and pump**<br>Control the pump and radiator fan (`nzxt-kraken3`), the first board chip's five headers (`it87`), and optional NVIDIA GPU fans at fixed speeds or on their own control. | **🖥️ Pump LCD**<br>Show gauges, big numbers, clocks, or your own picture or GIF on the round 640 × 640 screen (requires firmware `2.01`). | **💡 RGB lighting**<br>Manage the fans' and the pump's lighting through OpenRGB and liquidctl. |
-| **↩️ Exit hand-back**<br>Returns board headers to the BIOS curve, the cooler to its driver's full speed, and the GPU to automatic mode on exit (see [Known limitations](#known-limitations) for exceptions). | **🛡️ Limits and fail-safe**<br>Best-effort minimum speeds (radiator fan excepted) and a 10-second thermal or missing-sensor fail-safe, binding on Hardware Hub only ([warnings 5 & 7](#hardware-risk-warning)). | **⚙️ Service and uninstall**<br>Runs via `systemd --user` for `ExecStopPost` hand-back after a crash or `SIGKILL`, and includes `./uninstall.sh` to remove installed files. |
+| **🌀 Fans and pump**<br>Use fixed speeds or device control for the pump and radiator fan (`nzxt-kraken3`), the first board chip's five headers (`it87`), and optionally fan index 0 on NVIDIA GPU index 0. | **🖥️ Pump LCD**<br>Show gauges, big numbers, clocks, or your own picture or GIF on the round 640 × 640 screen (requires firmware `2.01`). | **💡 RGB lighting**<br>Manage lighting on detected, compatible devices: liquidctl for the NZXT RGB controller and OpenRGB for other supported devices. |
+| **↩️ Exit hand-back**<br>On exit, attempts to return held board headers to the BIOS curve, held cooler channels to the driver's full speed, and the held GPU fan to automatic mode (see [Known limitations](#known-limitations)). | **🛡️ Limits and fail-safe**<br>Best-effort minimum speeds for Hardware Hub's fixed-speed requests (no minimum for the radiator fan). After five consecutive checks with a reading at or above its limit, a missing reading, or an unknown held fan speed, the app attempts to raise or hand back affected fans. The checks take about 10 seconds under normal conditions; restoration is not guaranteed ([warnings 5 & 7](#hardware-risk-warning)). | **⚙️ Service and uninstall**<br>Run via `systemd --user` so `ExecStopPost` attempts hand-back after a crash or `SIGKILL`. `./uninstall.sh` removes system and launcher files only if its fan hand-back checks permit it; it leaves the checkout, `.venv`, and user settings. |
 
 ## Screenshots
 
-All screenshots on this page are offscreen images of the app window using simulated readings, device states, and lighting-service states. Nothing is sent to physical hardware.
+The screenshots, banner preview and animated walkthrough were made offscreen using simulated readings, device states and lighting-service states. No physical hardware was used to make them.
 
 | Fans | Pump display |
 | --- | --- |
@@ -50,24 +50,24 @@ All screenshots on this page are offscreen images of the app window using simula
 
 Check [Requirements](#requirements) and read the [hardware risk warning](#hardware-risk-warning) before installing.
 
-**1. Clone and run the setup scripts.** Run these as yourself, not with `sudo`; the last two ask for your password where they need root.
+**1. Clone and run the setup scripts.** Run these in order as your regular desktop user with `sudo` access, not by prefixing them with `sudo`; stop if any command fails. The last two invoke `sudo` for privileged steps and may prompt for authentication. Have `git` and a compatible `python` with `venv` and `pip` available first.
 
 ```bash
 git clone https://github.com/jonk357/kraken-elite-hub hardware-hub && cd hardware-hub
-./install_local.sh        # a .venv with the exact, hash-checked packages of requirements.txt
-./install_udev.sh         # the pump's USB power settings (see warning 8)
+./install_local.sh        # installs the pinned requirements in .venv with pip --require-hashes (isolated build dependencies are not covered).
+./install_udev.sh         # installs a udev rule disabling autosuspend for matching NZXT USB devices and all 05e3:0608 hubs (see warning 8).
 ./setup_permissions.sh    # group, udev access rules, polkit rules, root helpers, launcher, service
 ```
 
-**2. Log out and back in** so the `kraken` group membership added by `setup_permissions.sh` takes effect.
+**2. Log out of all sessions and back in** so the service inherits the new `kraken` group membership. If the user manager stays running between logins, reboot before starting the service.
 
-**3. Start Hardware Hub as a `systemd` user service** (see [warning 6](#hardware-risk-warning)):
+**3. From your graphical desktop session, start Hardware Hub as a `systemd` user service** (see [warning 6](#hardware-risk-warning)). The service starts with the window hidden; after it starts, open Hardware Hub from the application menu or system tray.
 
 ```bash
 systemctl --user enable --now hardware-hub
 ```
 
-The folder may be anywhere, but its path may hold only letters, digits and `. _ / + -`.
+Keep the checkout at the absolute path used during setup. The path may contain only ASCII letters, digits and `. _ / + -`.
 
 ## Supported hardware
 
@@ -75,18 +75,18 @@ Tested on a single configuration only (Super-I/O chips on the tested board: `it8
 
 | Component | Tested / target hardware | Interface / driver | Status and notes |
 | --- | --- | --- | --- |
-| Cooler (pump, radiator fan, 640 × 640 LCD) | NZXT Kraken Elite (2023), USB `1e71:300c`, firmware `2.01` | Kernel `nzxt-kraken3` hwmon driver; USB display via liquidctl | Tested (one machine). Display stays off if firmware is unreadable or not `2.01`. Other models and firmware revisions are untested. |
+| Cooler (pump, radiator fan, 640 × 640 LCD) | NZXT Kraken Elite (2023), USB `1e71:300c`, firmware `2.01` | Kernel `nzxt-kraken3` hwmon driver; USB display via liquidctl | Tested (one machine). Hardware Hub refuses display writes if the firmware it checks is unreadable or not `2.01`, or if it detects more than one matching pump. See [Known limitations](#known-limitations) for the multi-pump detection limit. Other models and firmware revisions are untested. |
 | Board fan chip 1 (five headers) | Gigabyte Z790 AORUS MASTER X (first fan chip) | Out-of-tree `it87` driver (`mmio=off ignore_resource_conflict=1`) | Tested (one machine). Other motherboards are untested. |
-| Board fan chip 2 (`SYS_FAN4`, `SYS_FAN5_PUMP`, `SYS_FAN6_PUMP`) | Gigabyte Z790 AORUS MASTER X (second fan chip) | `it87` (left on BIOS curve) | Not controlled by design — deliberate safety boundary (see [Known limitations](#known-limitations)). Release-only helper writes only the BIOS curve. |
-| GPU fans | NVIDIA GeForce RTX 3090 | NVIDIA driver (via privileged `polkit` helpers) | Optional; tested on RTX 3090 only. Other GPUs are untested. |
-| RGB lighting | Fan and pump lighting | OpenRGB (`openrgb`) and liquidctl | Requires `openrgb` from your distribution. |
-| CPU temperature | Intel CPUs | Kernel `coretemp` driver | Intel only. On other systems, the missing reading triggers the 10-second fail-safe. |
-| Operating system | Arch Linux | Linux, Python 3.11+, `polkit` (`pkexec`), C compiler & `make`, `systemd` | Tested on Arch Linux (`it87-dkms-git`). Other distributions are untested. |
+| Board fan chip 2 (`SYS_FAN4`, `SYS_FAN5_PUMP`, `SYS_FAN6_PUMP`) | Gigabyte Z790 AORUS MASTER X (second fan chip) | `it87` | Not displayed or set to a fixed speed. Hand-back, including the release-only helper, can set these headers to BIOS-curve mode even if the app did not take them (see [Known limitations](#known-limitations)). |
+| GPU fan control | NVIDIA GeForce RTX 3090 | NVIDIA driver (via privileged `polkit` helpers) | Optional; controls fan index 0 on NVIDIA GPU index 0. Tested only on the RTX 3090. |
+| RGB lighting | Fan and pump lighting | OpenRGB (`openrgb`) and liquidctl | The OpenRGB path needs `openrgb` and its running server. Cooler RGB uses a compatible NZXT RGB controller through liquidctl. |
+| CPU temperature | Intel CPUs | Kernel `coretemp` driver | Intel `coretemp` only. A missing CPU reading counts toward the fail-safe while Hardware Hub holds a fan below full speed or at an unknown speed. |
+| Operating system | Arch Linux | Linux, Python 3.11–3.14 with the current pins, `polkit` (`pkexec`), C compiler & `make`, `systemd` | Tested on Arch Linux (`it87-dkms-git`). Other distributions are untested. |
 
 ## Requirements
 
-- Linux with Python 3.11 or newer, `polkit` (`pkexec`), and a C compiler and `make` (three of the
-  Python packages are built from source).
+- Linux with Python 3.11–3.14 with the current pins, `polkit` (`pkexec`), and a C compiler and
+  `make` (three of the Python packages are built from source).
 - OpenRGB (`openrgb`) from your distribution, for the lights.
 - The kernel's `nzxt-kraken3` hwmon driver for the cooler.
 - For the board's fan chips, the out-of-tree `it87` driver (on Arch: `it87-dkms-git`). On the
